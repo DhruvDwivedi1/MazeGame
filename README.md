@@ -1,70 +1,92 @@
-# Getting Started with Create React App
+# 🤖 MazeGame — AI Maze Pathfinding Visualizer
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A fully interactive **maze generator + pathfinding visualizer** built with **React**.
 
-## Available Scripts
+This project visualizes **maze generation** (recursive backtracking) and multiple **pathfinding algorithms** ($\text{A*}$, $\text{BFS}$, $\text{DFS}$) step-by-step. The application includes controls for speed, maze size, and algorithm comparison.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 🔗 Quick Links
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+* **Live Demo:** [https://maze-game-gamma-virid.vercel.app/](https://maze-game-gamma-virid.vercel.app/)
+* **Repository:** `https://github.com/DhruvDwivedi1/MazeGame`
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## ✨ Features & Overview
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+This application generates a maze using the **recursive backtracking** algorithm and visualizes the process of pathfinding from a starting point (top-left) to the target (bottom-right).
 
-### `npm run build`
+### Algorithms Visualized
+| Algorithm | Type | Key Characteristic | Guarantees Shortest Path? |
+| :--- | :--- | :--- | :--- |
+| **A\*** | Heuristic Search | Uses **Manhattan distance** heuristic with a **priority queue** to find the most optimal path efficiently. | Yes |
+| **BFS** | Graph Traversal | **Breadth-First Search** explores neighbors layer by layer using a **queue**. | Yes (on unweighted grids) |
+| **DFS** | Graph Traversal | **Depth-First Search** explores as deeply as possible along one branch using a **stack**. | No (exploratory) |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Key Features
+* **Step-by-Step Visualization:** Animates the discovery of **visited nodes** and the animation of the **final path**.
+* **Algorithm Comparison:** Provides metrics such as **path length**, **nodes explored**, and **execution time**.
+* **Adjustable Controls:**
+    * **Maze Size:** Choose an odd number between 11 and 41.
+    * **Animation Speed:** Adjustable in milliseconds.
+* **Clean UI:** Interactive visual legend and a dark-mode user interface (using `lucide-react` icons).
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+---
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🧠 How Algorithms Work (Summary)
 
-### `npm run eject`
+### $\text{A*}$ (A-Star)
+* Uses **Manhattan distance** as its heuristic.
+* Employs a **priority queue** (`openSet`).
+* Tracks $\text{gScore}$ (cost from start), $\text{fScore}$ (estimated total cost), and $\text{cameFrom}$ (parent node).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### $\text{BFS}$ (Breadth-First Search)
+* Uses a **queue** for node management.
+* Explores nodes evenly, guaranteeing the **shortest path** for unweighted graphs like a standard maze grid.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### $\text{DFS}$ (Depth-First Search)
+* Uses a **stack** for node management.
+* Explores deeply, finding a path quickly but potentially one that is **suboptimal** in length.
+* Highly useful for comparing **visited nodes** and **execution time** against the optimal algorithms.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+---
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## 📁 Files of Interest
 
-## Learn More
+The main logic is contained within the `src/` directory.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+* `src/App.js`: The main React component containing the UI, core logic, and the implementation classes for `MazeGenerator`, `AStar`, `BFS`, and `DFS`.
+* `src/index.js`: The React application entry point.
+* `public/`: Static HTML and assets.
+* `package.json`: Project scripts and dependency list.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## 🛠️ Installation & Run (Local)
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+To run this project on your local machine, follow these steps:
 
-### Analyzing the Bundle Size
+1.  **Clone the repository:**
+    ```bash
+    git clone [https://github.com/DhruvDwivedi1/MazeGame.git](https://github.com/DhruvDwivedi1/MazeGame.git)
+    cd MazeGame
+    ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+2.  **Install dependencies:**
+    ```bash
+    npm install
+    ```
 
-### Making a Progressive Web App
+3.  **Start the development server:**
+    ```bash
+    npm start
+    ```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+4.  **Open in your browser:**
+    The application will automatically open at `http://localhost:3000`.
 
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Build for Production
+```bash
+npm run build
+```
